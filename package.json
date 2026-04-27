@@ -1,8 +1,16 @@
 {
-  "name": "mantine-vite-template",
+  "name": "share-sadhana",
   "private": true,
   "type": "module",
   "version": "0.0.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/beloglazof/share-sadhana.git"
+  },
+  "author": {
+    "name": "Slava Beloglazov",
+    "email": "slavathedeveloper@gmail.com"
+  },
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",
@@ -22,6 +30,7 @@
   "dependencies": {
     "@mantine/core": "9.1.0",
     "@mantine/hooks": "9.1.0",
+    "pocketbase": "^0.26.8",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "react-router-dom": "^7.9.4"
