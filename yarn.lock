@@ -732,6 +732,19 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@mantine/form@npm:^9.1.0":
+  version: 9.1.0
+  resolution: "@mantine/form@npm:9.1.0"
+  dependencies:
+    "@standard-schema/spec": "npm:^1.1.0"
+    fast-deep-equal: "npm:^3.1.3"
+    klona: "npm:^2.0.6"
+  peerDependencies:
+    react: ^19.2.0
+  checksum: 10c0/9789a065eb60218687fb10f6fd480abc0d4c708e0944daf9cbd5b9c59792533ebf57d941872e546ba483c3b8951e415d730b993714542e368c85b736e4c7a3c6
+  languageName: node
+  linkType: hard
+
 "@mantine/hooks@npm:9.1.0":
   version: 9.1.0
   resolution: "@mantine/hooks@npm:9.1.0"
@@ -1050,6 +1063,16 @@ __metadata:
   version: 1.61.0
   resolution: "@oxlint/binding-win32-x64-msvc@npm:1.61.0"
   conditions: os=win32 & cpu=x64
+  languageName: node
+  linkType: hard
+
+"@phosphor-icons/react@npm:^2.1.10":
+  version: 2.1.10
+  resolution: "@phosphor-icons/react@npm:2.1.10"
+  peerDependencies:
+    react: ">= 16.8"
+    react-dom: ">= 16.8"
+  checksum: 10c0/9a469e1bdcabcd3db02eda13142d57be250847ebbeb82b33c8900580a6a23ed4f411dbb9b9deacef726ff3fa8ffc960c8868b518e448bd2cee654cedf3fa4bda
   languageName: node
   linkType: hard
 
@@ -2824,6 +2847,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"klona@npm:^2.0.6":
+  version: 2.0.6
+  resolution: "klona@npm:2.0.6"
+  checksum: 10c0/94eed2c6c2ce99f409df9186a96340558897b3e62a85afdc1ee39103954d2ebe1c1c4e9fe2b0952771771fa96d70055ede8b27962a7021406374fdb695fd4d01
+  languageName: node
+  linkType: hard
+
 "known-css-properties@npm:^0.37.0":
   version: 0.37.0
   resolution: "known-css-properties@npm:0.37.0"
@@ -3928,7 +3958,9 @@ __metadata:
   resolution: "share-sadhana@workspace:."
   dependencies:
     "@mantine/core": "npm:9.1.0"
+    "@mantine/form": "npm:^9.1.0"
     "@mantine/hooks": "npm:9.1.0"
+    "@phosphor-icons/react": "npm:^2.1.10"
     "@storybook/addon-themes": "npm:^10.0.0"
     "@storybook/react": "npm:^10.0.0"
     "@storybook/react-vite": "npm:^10.0.0"
@@ -3940,6 +3972,7 @@ __metadata:
     "@types/react": "npm:^19.2.2"
     "@types/react-dom": "npm:^19.2.1"
     "@vitejs/plugin-react": "npm:^6.0.0"
+    clsx: "npm:^2.1.1"
     identity-obj-proxy: "npm:^3.0.0"
     jsdom: "npm:^29.0.0"
     oxfmt: "npm:^0.46.0"
