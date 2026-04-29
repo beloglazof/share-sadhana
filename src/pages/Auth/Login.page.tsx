@@ -1,4 +1,3 @@
-import { useState } from "react";
 import {
   Card,
   TextInput,
@@ -8,10 +7,11 @@ import {
   Text,
   Container,
   Stack,
-} from "@mantine/core";
-import { useForm } from "@mantine/form";
-import { login } from "../../lib/pocketbase";
-import { useNavigate } from "react-router-dom";
+} from '@mantine/core';
+import { useForm } from '@mantine/form';
+import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { login } from '@/api/users';
 
 export function LoginPage() {
   const [loading, setLoading] = useState(false);
@@ -19,13 +19,12 @@ export function LoginPage() {
 
   const form = useForm({
     initialValues: {
-      email: "",
-      password: "",
+      email: '',
+      password: '',
     },
     validate: {
-      email: (value) => (/^\S+@\S+$/.test(value) ? null : "Проверьте правильность введеного email"),
-      password: (value) =>
-        value.length >= 6 ? null : "Пароль должен быть не менее 6 символов",
+      email: (value) => (/^\S+@\S+$/.test(value) ? null : 'Проверьте правильность введеного email'),
+      password: (value) => (value.length >= 6 ? null : 'Пароль должен быть не менее 6 символов'),
     },
   });
 
@@ -33,9 +32,9 @@ export function LoginPage() {
     setLoading(true);
     try {
       await login(values.email, values.password);
-      navigate("/");
+      navigate('/');
     } catch (error) {
-      form.setErrors({ password: "Неправильный email или пароль" });
+      form.setErrors({ password: 'Неправильный email или пароль' });
     } finally {
       setLoading(false);
     }
@@ -53,13 +52,13 @@ export function LoginPage() {
               label="Email"
               placeholder="your@email.com"
               required
-              {...form.getInputProps("email")}
+              {...form.getInputProps('email')}
             />
             <PasswordInput
               label="Пароль"
               placeholder="Ваш пароль"
               required
-              {...form.getInputProps("password")}
+              {...form.getInputProps('password')}
             />
             <Button type="submit" fullWidth loading={loading}>
               Войти
@@ -67,7 +66,7 @@ export function LoginPage() {
           </Stack>
         </form>
         <Text c="dimmed" size="sm" ta="center" mt="md">
-          Нет аккаунта?{" "}
+          Нет аккаунта?{' '}
           <Text component="a" href="/register" c="blue">
             Зарегистрироваться
           </Text>

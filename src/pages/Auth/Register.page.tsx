@@ -1,4 +1,3 @@
-import { useState } from "react";
 import {
   Card,
   TextInput,
@@ -8,10 +7,11 @@ import {
   Text,
   Container,
   Stack,
-} from "@mantine/core";
-import { useForm } from "@mantine/form";
-import { register, RegisterParams } from "../../lib/pocketbase";
-import { useNavigate } from "react-router-dom";
+} from '@mantine/core';
+import { useForm } from '@mantine/form';
+import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { register, RegisterParams } from '@/api/users';
 
 export function RegisterPage() {
   const [loading, setLoading] = useState(false);
@@ -19,20 +19,16 @@ export function RegisterPage() {
 
   const form = useForm({
     initialValues: {
-      name: "",
-      email: "",
-      password: "",
-      passwordConfirm: "",
+      name: '',
+      email: '',
+      password: '',
+      passwordConfirm: '',
     },
     validate: {
-      email: (value) =>
-        /^\S+@\S+$/.test(value)
-          ? null
-          : "Проверьте правильность введеного email",
-      password: (value) =>
-        value.length >= 6 ? null : "Пароль должен быть не менее 6 символов",
+      email: (value) => (/^\S+@\S+$/.test(value) ? null : 'Проверьте правильность введеного email'),
+      password: (value) => (value.length >= 6 ? null : 'Пароль должен быть не менее 6 символов'),
       passwordConfirm: (value, values) =>
-        value !== values.password ? "Пароли не совпадают" : null,
+        value !== values.password ? 'Пароли не совпадают' : null,
     },
   });
 
@@ -40,10 +36,10 @@ export function RegisterPage() {
     setLoading(true);
     try {
       await register(values);
-      navigate("/login");
+      navigate('/login');
     } catch (error) {
       form.setErrors({
-        email: "Ошибка при регистрации. Такой email уже зарегистрирован",
+        email: 'Ошибка при регистрации. Такой email уже зарегистрирован',
       });
     } finally {
       setLoading(false);
@@ -63,19 +59,19 @@ export function RegisterPage() {
               label="Email"
               placeholder="your@email.com"
               required
-              {...form.getInputProps("email")}
+              {...form.getInputProps('email')}
             />
             <PasswordInput
               label="Пароль"
               placeholder="Ваш пароль"
               required
-              {...form.getInputProps("password")}
+              {...form.getInputProps('password')}
             />
             <PasswordInput
               label="Подтвердите пароль"
               placeholder="Подтвердите пароль"
               required
-              {...form.getInputProps("passwordConfirm")}
+              {...form.getInputProps('passwordConfirm')}
             />
             <Button type="submit" loading={loading}>
               Зарегистрироваться
@@ -83,7 +79,7 @@ export function RegisterPage() {
           </Stack>
         </form>
         <Text c="dimmed" size="sm" ta="center" mt="md">
-          Уже есть аккаунт?{" "}
+          Уже есть аккаунт?{' '}
           <Text component="a" href="/login" c="blue">
             Войти
           </Text>

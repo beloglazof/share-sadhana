@@ -1,8 +1,7 @@
-import { ActionIcon, Button, Group, Text } from "@mantine/core";
-import { useNavigate } from "react-router-dom";
-import { SignOutIcon } from "@phosphor-icons/react";
-
-import { getCurrentUser, logout } from "../lib/pocketbase";
+import { ActionIcon, Avatar, Group } from '@mantine/core';
+import { SignOutIcon } from '@phosphor-icons/react';
+import { useNavigate } from 'react-router-dom';
+import { getCurrentUser, logout } from '@/api/users';
 
 export function UserMenu() {
   const user = getCurrentUser();
@@ -10,7 +9,7 @@ export function UserMenu() {
 
   const handleLogout = () => {
     logout();
-    navigate("/login");
+    navigate('/login');
   };
 
   if (!user) {
@@ -19,7 +18,7 @@ export function UserMenu() {
 
   return (
     <Group gap={8}>
-      <Text>{user.name || user.email}</Text>
+      <Avatar alt={user.name || user.email} name={user.name} autoContrast />
       <ActionIcon onClick={handleLogout} variant="default">
         <SignOutIcon />
       </ActionIcon>

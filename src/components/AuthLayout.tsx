@@ -1,8 +1,8 @@
-import { Navigate, Outlet } from "react-router-dom";
-import { getCurrentUser } from "../lib/pocketbase";
-import { AppShell, Group, Text } from "@mantine/core";
-import { UserMenu } from "./UserMenu";
-import { ColorSchemeToggle } from "./ColorSchemeToggle/ColorSchemeToggle";
+import { AppShell, Group, Text } from '@mantine/core';
+import { Navigate, Outlet } from 'react-router-dom';
+import { getCurrentUser } from '@/api/users';
+import { ColorSchemeToggle } from './ColorSchemeToggle/ColorSchemeToggle';
+import { UserMenu } from './UserMenu';
 
 export function AuthLayout() {
   const user = getCurrentUser();
@@ -12,9 +12,14 @@ export function AuthLayout() {
   }
 
   return (
-    <AppShell padding="md">
+    <AppShell
+      header={{
+        height: 60,
+      }}
+      padding="md"
+    >
       <AppShell.Header>
-        <Group h="100%" p="sm" align="center" justify="space-between">
+        <Group h="100%" px="sm" align="center" justify="space-between">
           <Text fw={900} size="lg" variant="gradient" gradient={{ from: 'pink', to: 'yellow' }}>
             Share Sadhana
           </Text>
