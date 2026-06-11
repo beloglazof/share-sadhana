@@ -1,8 +1,9 @@
 import { client } from "./client";
 
+const USERS_COLLECTION = "dev_sadhanaUsers";
 
 export const login = async (email: string, password: string) => {
-  return await client.collection("users").authWithPassword(email, password);
+  return await client.collection(USERS_COLLECTION).authWithPassword(email, password);
 };
 
 export interface RegisterParams {
@@ -13,7 +14,7 @@ export interface RegisterParams {
 }
 
 export const register = async (params: RegisterParams) => {
-  return await client.collection("users").create(params);
+  return await client.collection(USERS_COLLECTION).create(params);
 };
 
 export const logout = () => {

@@ -1,5 +1,5 @@
 import Pocketbase from 'pocketbase';
 
-export const client = new Pocketbase('http://127.0.0.1:8090'); // Backend URL
+export const client = new Pocketbase('https://dev.pada-sevanam.ru/');
 
 export default client;

@@ -14,20 +14,22 @@ export interface SadhanaResult {
   updated: string; // RFC 3339
 }
 
+const RESULTS_COLLECTION = "dev_sadhanaResults";
+
 export const createSadhanaResult = async (data: Omit<SadhanaResult, "id" | "created" | "updated">) => {
-  return await client.collection("sadhanaResults").create(data);
+  return await client.collection(RESULTS_COLLECTION).create(data);
 };
 
 export const updateSadhanaResult = async (id: string, data: Partial<Omit<SadhanaResult, "id" | "created" | "updated" | "user">>) => {
-  return await client.collection("sadhanaResults").update(id, data);
+  return await client.collection(RESULTS_COLLECTION).update(id, data);
 };
 
 export const getSadhanaResult = async (id: string) => {
-  return await client.collection<SadhanaResult>("sadhanaResults").getOne(id);
+  return await client.collection<SadhanaResult>(RESULTS_COLLECTION).getOne(id);
 };
 
 export const listSadhanaResults = async (userId: string, page = 1, perPage = 30) => {
-  return await client.collection<SadhanaResult>("sadhanaResults").getFullList({
+  return await client.collection<SadhanaResult>(RESULTS_COLLECTION).getFullList({
     filter: `user.id = '${userId}'`,
     sort: '-date',
     page,
