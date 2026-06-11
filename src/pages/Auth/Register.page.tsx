@@ -8,7 +8,7 @@ import {
   Container,
   Stack,
 } from '@mantine/core';
-import { useForm } from '@mantine/form';
+import { isEmail, useForm } from '@mantine/form';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { register, RegisterParams } from '@/api/users';
@@ -25,7 +25,7 @@ export function RegisterPage() {
       passwordConfirm: '',
     },
     validate: {
-      email: (value) => (/^\S+@\S+$/.test(value) ? null : 'Проверьте правильность введеного email'),
+      email: isEmail('Проверьте правильность введеного email'),
       password: (value) => (value.length >= 6 ? null : 'Пароль должен быть не менее 6 символов'),
       passwordConfirm: (value, values) =>
         value !== values.password ? 'Пароли не совпадают' : null,
@@ -54,7 +54,12 @@ export function RegisterPage() {
       <Card shadow="sm" padding="lg" radius="md" withBorder>
         <form onSubmit={form.onSubmit(handleSubmit)}>
           <Stack gap="md">
-            <TextInput label="Имя" placeholder="Кришна дас" required />
+            <TextInput
+              label="Имя"
+              placeholder="Кришна дас"
+              required
+              {...form.getInputProps('name')}
+            />
             <TextInput
               label="Email"
               placeholder="your@email.com"

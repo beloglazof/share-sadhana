@@ -8,7 +8,7 @@ import {
   Container,
   Stack,
 } from '@mantine/core';
-import { useForm } from '@mantine/form';
+import { isEmail, useForm } from '@mantine/form';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { login } from '@/api/users';
@@ -23,7 +23,7 @@ export function LoginPage() {
       password: '',
     },
     validate: {
-      email: (value) => (/^\S+@\S+$/.test(value) ? null : 'Проверьте правильность введеного email'),
+      email: isEmail('Проверьте правильность введеного email'),
       password: (value) => (value.length >= 6 ? null : 'Пароль должен быть не менее 6 символов'),
     },
   });
