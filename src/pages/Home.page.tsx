@@ -1,16 +1,16 @@
 import {
   Alert,
   Button,
-  Center,
   Container,
+  Grid,
+  Indicator,
   NumberInput,
   Stack,
-  Table,
-  TextInput,
+  Tooltip,
 } from '@mantine/core';
-import { MiniCalendar } from '@mantine/dates';
+import { DatePickerInput, TimePicker } from '@mantine/dates';
 import { useForm } from '@mantine/form';
-import cx from 'clsx';
+import { CalendarBlankIcon, QuestionIcon } from '@phosphor-icons/react';
 import dayjs from 'dayjs';
 import { useState, useEffect } from 'react';
 import {
@@ -20,7 +20,6 @@ import {
   updateSadhanaResult,
 } from '@/api/sadhanaResults';
 import { getCurrentUser } from '@/api/users';
-import classes from './Home.module.css';
 
 interface FormValues {
   date: string;
@@ -85,13 +84,15 @@ export function HomePage() {
     }
   }, [sadhanaResults, selectedDate]);
 
-  const getDayProps = (date: string) => {
+  const renderDay = (date: string) => {
+    const day = dayjs(date).date();
     const hasData = sadhanaResults.some((result) => result.date === date);
-    const isToday = date === today;
 
-    return {
-      className: cx(classes.day, { [classes.today]: isToday, [classes.withData]: hasData }),
-    };
+    return (
+      <Indicator size={6} color="lime.6" disabled={!hasData}>
+        <div>{day}</div>
+      </Indicator>
+    );
   };
 
   const handleSubmit = async (values: FormValues) => {
@@ -131,78 +132,156 @@ export function HomePage() {
         </Alert>
       )}
       <Stack gap="md">
-        <Center>
-          <MiniCalendar
-            numberOfDays={5}
-            minDate="2026-04-01"
-            maxDate={today}
-            value={selectedDate}
-            onChange={setSelectedDate}
-            getDayProps={getDayProps}
-          />
-        </Center>
         <form onSubmit={form.onSubmit(handleSubmit)}>
-          <Table variant="vertical">
-            <Table.Tbody>
-              <Table.Tr>
-                <Table.Th>Дата</Table.Th>
-                <Table.Td>{selectedDate}</Table.Td>
-              </Table.Tr>
-
-              <Table.Tr>
-                <Table.Th>UP</Table.Th>
-                <Table.Td>
-                  <TextInput
-                    {...form.getInputProps('up')}
-                    key={form.key('up')}
-                    placeholder="6:00"
-                  />
-                </Table.Td>
-              </Table.Tr>
-
-              <Table.Tr>
-                <Table.Th>RN</Table.Th>
-
-                <Table.Td>
-                  <NumberInput {...form.getInputProps('rn')} key={form.key('rn')} min={0} />
-                </Table.Td>
-              </Table.Tr>
-
-              <Table.Tr>
-                <Table.Th>EN</Table.Th>
-                <Table.Td>
-                  <TextInput
-                    {...form.getInputProps('en')}
-                    key={form.key('en')}
-                    placeholder="7:30"
-                  />
-                </Table.Td>
-              </Table.Tr>
-              <Table.Tr>
-                <Table.Th>PB</Table.Th>
-                <Table.Td>
-                  <NumberInput {...form.getInputProps('pb')} key={form.key('pb')} min={0} />
-                </Table.Td>
-              </Table.Tr>
-              <Table.Tr>
-                <Table.Th>PL</Table.Th>
-                <Table.Td>
-                  <NumberInput {...form.getInputProps('pl')} key={form.key('pl')} min={0} />
-                </Table.Td>
-              </Table.Tr>
-              <Table.Tr>
-                <Table.Th>DW</Table.Th>
-                <Table.Td>
-                  <TextInput
-                    {...form.getInputProps('dw')}
-                    placeholder="22:00"
-                    key={form.key('dw')}
-                  />
-                </Table.Td>
-              </Table.Tr>
-            </Table.Tbody>
-          </Table>
-          <Button type="submit" fullWidth mt="md">
+          <Grid columns={2}>
+            <Grid.Col span={2}>
+              <DatePickerInput
+                size="sm"
+                variant="filled"
+                valueFormat="DD MMM YYYY"
+                leftSection={<CalendarBlankIcon size={18} />}
+                leftSectionPointerEvents="none"
+                maxLevel="month"
+                minDate="2026-05-01"
+                maxDate={today}
+                value={selectedDate}
+                onChange={(date) => date && setSelectedDate(date)}
+                renderDay={renderDay}
+                highlightToday
+              />
+            </Grid.Col>
+            <Grid.Col span={{ base: 2, xs: 1 }}>
+              <TimePicker
+                {...form.getInputProps('up')}
+                key={form.key('up')}
+                leftSection="UP"
+                rightSectionWidth={48}
+                rightSection={
+                  <Tooltip
+                    label="Подъём (rising)"
+                    events={{ touch: true, hover: true, focus: true }}
+                  >
+                    <QuestionIcon />
+                  </Tooltip>
+                }
+                size="lg"
+                variant="filled"
+                withDropdown
+              />
+            </Grid.Col>
+            <Grid.Col span={{ base: 2, xs: 1 }}>
+              <TimePicker
+                {...form.getInputProps('dw')}
+                key={form.key('dw')}
+                leftSection="DW"
+                rightSectionWidth={48}
+                rightSection={
+                  <Tooltip label="Отбой (rest)" events={{ touch: true, hover: true, focus: true }}>
+                    <QuestionIcon />
+                  </Tooltip>
+                }
+                size="lg"
+                variant="filled"
+                withDropdown
+              />
+            </Grid.Col>
+            <Grid.Col span={{ base: 2, xs: 1 }}>
+              <NumberInput
+                {...form.getInputProps('rn')}
+                key={form.key('rn')}
+                leftSection="RN"
+                rightSectionWidth={48}
+                rightSection={
+                  <Tooltip
+                    label="Общее число кругов (total number of rounds)"
+                    w={200}
+                    events={{ touch: true, hover: true, focus: true }}
+                    multiline
+                  >
+                    <QuestionIcon />
+                  </Tooltip>
+                }
+                min={0}
+                size="lg"
+                variant="filled"
+                selectAllOnFocus
+                hideControls
+              />
+            </Grid.Col>
+            <Grid.Col span={{ base: 2, xs: 1 }}>
+              <TimePicker
+                {...form.getInputProps('en')}
+                key={form.key('en')}
+                leftSection="EN"
+                rightSectionWidth={48}
+                rightSection={
+                  <Tooltip
+                    label="Время окончания 16 кругов (the time when finished 16 rounds)"
+                    w={200}
+                    events={{ touch: true, hover: true, focus: true }}
+                    multiline
+                  >
+                    <QuestionIcon />
+                  </Tooltip>
+                }
+                size="lg"
+                variant="filled"
+                withDropdown
+              />
+            </Grid.Col>
+            <Grid.Col span={{ base: 2, xs: 1 }}>
+              <NumberInput
+                {...form.getInputProps('pb')}
+                key={form.key('pb')}
+                min={0}
+                leftSection="PB"
+                rightSectionWidth={48}
+                rightSection={
+                  <Tooltip
+                    label="Чтение книг Шрилы Прабхупады, минуты (reading Srila Prabhupada's books, min)"
+                    w={200}
+                    events={{ touch: true, hover: true, focus: true }}
+                    multiline
+                  >
+                    <QuestionIcon />
+                  </Tooltip>
+                }
+                size="lg"
+                variant="filled"
+                selectAllOnFocus
+                hideControls
+              />
+            </Grid.Col>
+            <Grid.Col span={{ base: 2, xs: 1 }}>
+              <NumberInput
+                {...form.getInputProps('pl')}
+                key={form.key('pl')}
+                min={0}
+                leftSection="PL"
+                rightSectionWidth={48}
+                rightSection={
+                  <Tooltip
+                    label="Слушание лекций Шрилы Прабхупады, минуты (listening to Srila Prabhupada's lectures, min)"
+                    w={200}
+                    events={{ touch: true, hover: true, focus: true }}
+                    multiline
+                  >
+                    <QuestionIcon />
+                  </Tooltip>
+                }
+                size="lg"
+                variant="filled"
+                selectAllOnFocus
+                hideControls
+              />
+            </Grid.Col>
+          </Grid>
+          <Button
+            type="submit"
+            mt="md"
+            size="lg"
+            fullWidth
+          >
             Сохранить
           </Button>
         </form>

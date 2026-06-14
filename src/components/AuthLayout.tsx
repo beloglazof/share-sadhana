@@ -20,8 +20,8 @@ export function AuthLayout() {
     >
       <AppShell.Header>
         <Group h="100%" px="sm" align="center" justify="space-between">
-          <Text fw={900} size="lg" variant="gradient" gradient={{ from: 'pink', to: 'yellow' }}>
-            Share Sadhana
+          <Text fw={900} size="lg">
+            Садхана
           </Text>
           <Group>
             <ColorSchemeToggle />

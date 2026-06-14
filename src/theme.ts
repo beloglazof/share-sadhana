@@ -1,5 +1,7 @@
 import { createTheme } from '@mantine/core';
 
 export const theme = createTheme({
-  primaryColor: 'orange',
+  breakpoints: {
+    xs: '30em'
+  }
 });

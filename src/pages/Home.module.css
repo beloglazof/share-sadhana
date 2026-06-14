@@ -6,7 +6,7 @@
     box-shadow: inset 0 0 0 2px var(--mantine-primary-color-filled);
   }
   &.withData {
-    background-color: var(--mantine-color-lime-5);
+    background-color: color-mix(in srgb, var(--mantine-color-lime-6), transparent 30%);
     color: var(--mantine-primary-color-contrast);
   }
 }
