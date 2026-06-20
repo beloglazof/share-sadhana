@@ -9,6 +9,7 @@ import {
   Stack,
 } from '@mantine/core';
 import { isEmail, useForm } from '@mantine/form';
+import { ClientResponseError } from 'pocketbase';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { login } from '@/api/users';
@@ -33,8 +34,9 @@ export function LoginPage() {
     try {
       await login(values.email, values.password);
       navigate('/');
-    } catch (error) {
-      form.setErrors({ password: 'Неправильный email или пароль' });
+    } catch (e) {
+      const error = e as ClientResponseError;
+      form.setErrors({ password: error.message || 'Неправильный email или пароль' });
     } finally {
       setLoading(false);
     }

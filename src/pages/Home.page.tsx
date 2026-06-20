@@ -12,6 +12,7 @@ import { DatePickerInput, TimePicker } from '@mantine/dates';
 import { useForm } from '@mantine/form';
 import { CalendarBlankIcon, QuestionIcon } from '@phosphor-icons/react';
 import dayjs from 'dayjs';
+import { ClientResponseError } from 'pocketbase';
 import { useState, useEffect } from 'react';
 import {
   SadhanaResult,
@@ -40,11 +41,13 @@ export function HomePage() {
 
   const user = getCurrentUser();
   const loadSadhanaResults = async (userId: string) => {
+    setError('');
     try {
       const results = await listSadhanaResults(userId);
       setSadhanaResults(results);
-    } catch (err) {
-      setError('Ошибка загрузки данных садханы');
+    } catch (e) {
+      const error = e as ClientResponseError;
+      setError(`Ошибка загрузки данных садханы: ${error.message}`);
     }
   };
 
@@ -97,7 +100,7 @@ export function HomePage() {
 
   const handleSubmit = async (values: FormValues) => {
     if (!user) {
-      setError('Вы должны быть авторизованы.');
+      setError('Вы должны быть авторизованы');
       return;
     }
 
@@ -127,7 +130,7 @@ export function HomePage() {
   return (
     <Container size="sm">
       {error && (
-        <Alert color="red" title="Ошибка" mb="md">
+        <Alert color="red" title="Ошибка" mb="md" onClose={() => setError('')} withCloseButton>
           {error}
         </Alert>
       )}
@@ -157,10 +160,7 @@ export function HomePage() {
                 leftSection="UP"
                 rightSectionWidth={48}
                 rightSection={
-                  <Tooltip
-                    label="Подъём (rising)"
-                    events={{ touch: true, hover: true, focus: true }}
-                  >
+                  <Tooltip label="Подъём" events={{ touch: true, hover: true, focus: true }}>
                     <QuestionIcon />
                   </Tooltip>
                 }
@@ -176,7 +176,7 @@ export function HomePage() {
                 leftSection="DW"
                 rightSectionWidth={48}
                 rightSection={
-                  <Tooltip label="Отбой (rest)" events={{ touch: true, hover: true, focus: true }}>
+                  <Tooltip label="Отбой" events={{ touch: true, hover: true, focus: true }}>
                     <QuestionIcon />
                   </Tooltip>
                 }
@@ -193,7 +193,7 @@ export function HomePage() {
                 rightSectionWidth={48}
                 rightSection={
                   <Tooltip
-                    label="Общее число кругов (total number of rounds)"
+                    label="Общее число кругов"
                     w={200}
                     events={{ touch: true, hover: true, focus: true }}
                     multiline
@@ -216,7 +216,7 @@ export function HomePage() {
                 rightSectionWidth={48}
                 rightSection={
                   <Tooltip
-                    label="Время окончания 16 кругов (the time when finished 16 rounds)"
+                    label="Время окончания 16 кругов"
                     w={200}
                     events={{ touch: true, hover: true, focus: true }}
                     multiline
@@ -238,7 +238,7 @@ export function HomePage() {
                 rightSectionWidth={48}
                 rightSection={
                   <Tooltip
-                    label="Чтение книг Шрилы Прабхупады, минуты (reading Srila Prabhupada's books, min)"
+                    label="Чтение книг Шрилы Прабхупады, минуты"
                     w={200}
                     events={{ touch: true, hover: true, focus: true }}
                     multiline
@@ -261,7 +261,7 @@ export function HomePage() {
                 rightSectionWidth={48}
                 rightSection={
                   <Tooltip
-                    label="Слушание лекций Шрилы Прабхупады, минуты (listening to Srila Prabhupada's lectures, min)"
+                    label="Слушание лекций Шрилы Прабхупады, минуты"
                     w={200}
                     events={{ touch: true, hover: true, focus: true }}
                     multiline
@@ -276,12 +276,7 @@ export function HomePage() {
               />
             </Grid.Col>
           </Grid>
-          <Button
-            type="submit"
-            mt="md"
-            size="lg"
-            fullWidth
-          >
+          <Button type="submit" mt="md" size="lg" fullWidth>
             Сохранить
           </Button>
         </form>
